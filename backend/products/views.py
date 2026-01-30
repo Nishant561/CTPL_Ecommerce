@@ -1,7 +1,7 @@
 from rest_framework import generics, permissions
 from rest_framework.permissions import AllowAny, IsAdminUser
 from .models import Category, Product
-from .serializers import ProductSerializer, ProductVariantSerializer, CategorySerializer
+from .serializers import ProductSerializer,  CategorySerializer
 
 # ---- Category ----
 class CategoryListView(generics.ListAPIView):
