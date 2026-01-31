@@ -9,6 +9,7 @@ import About from './pages/About'
 import Layout from './layout/Layout'
 import Order from './pages/Order'
 import Products from './pages/Products'
+import SingleProduct from './components/SingleProduct'
 
 function App() {
   
@@ -18,6 +19,7 @@ function App() {
           <Route path='/' element={<Home/>} />
           <Route path='/order' element={<Order/>} />
           <Route path='/products' element={<Products/>} />
+          <Route path='/products/:id' element={<SingleProduct/>} />
           <Route path='*' element={<h1>Page not found</h1>} />
 
       </Route>

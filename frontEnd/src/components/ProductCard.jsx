@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import Rating from '@mui/material/Rating'
 import { HiMiniShoppingCart } from "react-icons/hi2";
+import {Link} from "react-router-dom"
 
 function ProductCard({ product }) {
     
@@ -11,40 +12,43 @@ function ProductCard({ product }) {
             <div className='mt-5 pb-2'>
                 <div className='relative w-72 p-2 group box-shadow transition-shadow duration-300'>
                     
-                    <div className='w-full h-80 overflow-hidden'>
-                        <img
-                            src={itemsCount.image}
-                            alt={product.title}
-                            className='w-full h-full object-contain transition-all duration-300 hover:scale-105'
-                        />
-                    </div>
+                    <div className="w-full h-80 overflow-hidden relative">
+  <img
+    src={itemsCount.productItemImage.productImageUrl}
+    alt={product.productTitle}
+    className="w-full h-full object-contain transition-all duration-300 hover:scale-105"
+  />
+
+  <div className="absolute bottom-2 right-6 flex flex-col h-fit gap-4 justify-end">
+    {product.items.map((item) => (
+      <div
+        key={item.productImageId}
+        className={`w-5 h-5 rounded-full cursor-pointer transition-all duration-200 ${
+          itemsCount.productItemId === item.productItemId
+            ? 'ring-2 ring-offset-2 ring-blue-500'
+            : 'ring-2 ring-offset-2 ring-gray-400'
+        }`}
+        style={{ backgroundColor: item.productItemColor }}
+        onClick={() => setItemCount(item)}
+        title={item.productItemColor}
+      />
+    ))}
+  </div>
+</div>
+
 
                     
                     <div className='description w-64 p-2'>
                      
-                        <div className='h-7 flex gap-2'>
-                            {product.items.map((item) => (
-                                <div
-                                    key={item.id}
-                                    className={`w-5 h-5 rounded-full cursor-pointer transition-all duration-200 hover:scale-125 ${
-                                        itemsCount.id === item.id 
-                                            ? 'ring-2 ring-offset-2 ring-blue-500' 
-                                            : ''
-                                    }`}
-                                    style={{ backgroundColor: item.colorCode }}
-                                    onClick={() => setItemCount(item)}
-                                    title={item.color}
-                                />
-                            ))}
-                        </div>
+                        
 
                         <div className='w-full mt-2'>
-                            <p className='truncate font-medium cursor-pointer hover:text-yellow-600 transition-colors duration-300'>
-                                {product.title}
-                            </p>
+                            <Link to={`/products/${product.productId}`} className='block max-w-full truncate font-medium cursor-pointer hover:text-yellow-600 transition-colors duration-300'>
+                                {product.productTitle}
+                            </Link>
                            
                             <p className='text-sm text-gray-500 mt-1'>
-                                Color: {itemsCount.color}
+                                Color: {itemsCount.productItemColorCode}
                             </p>
                         </div>
 
@@ -52,7 +56,7 @@ function ProductCard({ product }) {
                         <div className='mt-2'>
                             <Rating 
                                 name='read-only' 
-                                value={product.rating.rate} 
+                                value={product.rating.productRate} 
                                 readOnly 
                                 precision={0.1}
                                 size="small"
@@ -62,17 +66,17 @@ function ProductCard({ product }) {
                        
                         <div className='flex items-center gap-6 mt-2'>
                             <span className='text-orange-700 font-semibold text-2xl'>
-                                ${itemsCount.price}
+                                ${itemsCount.productItemPrice}
                             </span>
                             <span className='text-gray-500'>
-                                {product.rating.count}+ Sold
+                                {product.rating.productCount}+ Sold
                             </span>
                         </div>
 
                        
                         {itemsCount.stock < 10 && (
                             <p className='text-red-500 text-xs mt-1'>
-                                Only {itemsCount.stock} left in stock!
+                                Only {itemsCount.productItemStock} left in stock!
                             </p>
                         )}
                     </div>
